@@ -1,3 +1,14 @@
 Lab1 - Go installation 
     install go with msi, confirm with 
       go version
+    create a folder Demo1
+    Create Lab1.go 
+package main
+import "fmt"
+func main(){
+	fmt.Println("Hello", "World")
+}
+    cmd>go run Lab1.go (build and run )
+    cmd>go build Lab1.go (observe lab1.exe created)
+Error -> try renaming package and function name 
+         put { on next line 
