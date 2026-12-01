@@ -1,3 +1,7 @@
+Lab9 - accept name and age  from user in fn accept, if age > 100 -> create panic -> no recovery
+	add recover in accept function as well main function (check the flow)
+	
+	
 Lab8 - defer + panic + recover 
 package main
 
