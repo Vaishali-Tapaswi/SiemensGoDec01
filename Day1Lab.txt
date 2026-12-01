@@ -1,3 +1,4 @@
+https://codeshare.io/5ZmXpX
 Lab12 - Write Emp structure -> Empno int, Ename string, Salary float 
 		2 methods - 1 print , incrsalary(percent)
 	-> write for loop(5) -> create and print emps
@@ -68,7 +69,7 @@ func main() {
 }
 
 	
-https://codeshare.io/5ZmXpX
+
 Lab9 - accept name and age  from user in fn accept, if age > 100 -> create panic -> no recovery
 	add recover in accept function as well main function (check the flow)
 	
