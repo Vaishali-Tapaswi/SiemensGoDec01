@@ -1,3 +1,55 @@
+Lab7 - return function and closure 
+package main
+
+import "fmt"
+func retfn() (func(str string) string) {
+	return func(str string) string {
+		return "Hello, "+str
+	}
+}
+
+func Adder() (func(no int) int) {
+	sum := 0
+	return func(no int) int {
+		sum+=no
+		return sum
+	}
+}
+
+func main(){
+	f1 := retfn()
+	fmt.Println("Return value with a:", f1("a"))
+
+	f2 := Adder()
+	fmt.Println("Return value with 5:", f2(50))
+	fmt.Println("Return value with 5:", f2(10))
+	fmt.Println("Return value with 5:", f2(10))
+	fmt.Println("Return value with 5:", f2(10))
+	fmt.Println("Return value with 5:", f2(10))
+	fmt.Println("Return value with 5:", f2(10))
+}
+
+Lab6 - argument as function 
+package main	
+import "fmt"
+//Libary functions
+func process(a, b int, pf func(int, int) int) {
+	fmt.Println("process function called with arguments:", a, b)
+	fmt.Println("Result = ", pf(a, b))
+}
+func sum(a int, b int) int  {	
+	fmt.Println("sum function called with arguments:", a, b)
+	return a + b
+}
+func sub(a , b int) int {	
+	fmt.Println("sub function called with arguments:", a, b)
+	return a - b
+}
+func main(){
+	a, b := 10, 20
+	process(a, b, sum)
+	process(a, b, sub)
+}
 Lab5 - Check fmt.Scanln documentation 
 	Accept a number from user and print Fibonacci series till that number
 	Asgn2 
