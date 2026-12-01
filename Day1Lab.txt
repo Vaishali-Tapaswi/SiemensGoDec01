@@ -1,5 +1,34 @@
+Lab5 - Check fmt.Scanln documentation 
+	Accept a number from user and print Fibonacci series till that number
+	Asgn2 
+		Accept 5 strings from user and sort and print the same
+
 Lab4 - Write code to swap two strings
-	https://codeshare.io/5ZmXpX
+	package main
+import "fmt"
+import "os"
+
+func swapStrings(first, second string) (string, string) {
+	return second, first
+}
+func main() {
+	s1, s2 := swapStrings("Hello", "World")
+	fmt.Println("After swapping: ", s1, s2)
+
+fmt.Println ("OS Args:", os.Args)
+sum := 0
+for i := 1;i< len(os.Args); i++ {
+		sum += len(os.Args[i])
+	}
+fmt.Println ("OS Args Sum ", sum)
+
+fmt.Println ("OS Args Length:", len(os.Args))
+//func Hostname() (name string, err error)
+hostname, _ := os.Hostname() 
+fmt.Println("Hostname:", hostname)
+
+}
+
 func swapStrings(first, second string) (string, string) {
 	return second, first
 }
