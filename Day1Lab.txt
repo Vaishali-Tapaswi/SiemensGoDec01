@@ -1,5 +1,10 @@
 Lab4 - Write code to swap two strings
 	https://codeshare.io/5ZmXpX
+func swapStrings(first, second string) (string, string) {
+	return second, first
+}
+
+
 Lab3 - write functions for returning sum, sub, 
 package main	
 import "fmt"
