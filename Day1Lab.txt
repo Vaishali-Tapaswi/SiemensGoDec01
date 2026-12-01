@@ -1,3 +1,35 @@
+Lab3 - write functions for returning sum, sub, 
+
+Lab2 - variables and functions 
+package main 
+
+import (
+	"fmt"
+)
+func test(str string) string {
+	fmt.Println("test function called with argument:", str)
+	return "Hello," + str
+}
+
+func main() {
+	var a1 int  = 0
+	var a2 int  = 110
+	fmt.Println("Value of a1:", a1)	
+	fmt.Println("Value of a2:", a2)
+	var b = 10 
+	fmt.Println("Value of b:", b)
+	c:=10
+	fmt.Println("Value of c:", c)
+	str:= "Hello" 
+	fmt.Println("Value of str:", str)
+	c1, str := 20 , "World"
+	fmt.Println("Value of c1:", c1, "Value of str1:", str)
+	a,b1,c := 1,"aaa",30.00
+	fmt.Println("Value of a:", a, "Value of b1:", b1, "Value of c:", c)
+	fmt.Println("Return value with a:", test("a"))
+}
+
+
 Lab1 - Go installation 
     install go with msi, confirm with 
       go version
