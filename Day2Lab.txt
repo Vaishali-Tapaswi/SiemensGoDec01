@@ -1,3 +1,4 @@
+https://codeshare.io/5RK3zQ
 Lab4 - json -> create a folder Lab4Json 
 Emp.go 
 	Emp Struct
