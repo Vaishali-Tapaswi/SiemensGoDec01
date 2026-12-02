@@ -6,7 +6,7 @@ import (
 //	"sync"
 )
 func main(){
-	ch := make (chan string,5)
+	ch := make (chan string,1)
 	go	sender(ch)
 	go	receiver(ch)
 	
