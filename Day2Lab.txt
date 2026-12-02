@@ -1,3 +1,40 @@
+Lab7 - waitgroup
+package main
+
+import (
+	"fmt"
+	"sync"
+)
+
+var wg sync.WaitGroup
+
+const count = 1000
+
+func main() {
+	wg.Add(3)
+	go func (){
+		defer wg.Done()
+		helper("-")
+		}()
+	go func (){
+		defer wg.Done()
+		go helper("*")
+		}()
+	go func (){
+		defer wg.Done()
+		go helper("x")
+		}()
+	
+	fmt.Println("Just before wait ")
+	wg.Wait()
+	fmt.Println("Done Main !!")
+}
+func helper(str string) {
+	for i := 0; i < count; i++ {
+		fmt.Print(str)
+	}
+}
+
 Lab6 - modify code to choose a place
 	-> sleep for random duration (Math.rand)
 package main
