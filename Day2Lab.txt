@@ -1,4 +1,4 @@
-https://codeshare.io/5RK3zQ
+
 Lab4 - json -> create a folder Lab4Json 
 Emp.go 
 	Emp Struct
@@ -18,6 +18,34 @@ EmpMgr.go
 Store.go 
 	write (write emp as json 
 	read (read file and create slice 
+---------
+package main
+import (
+	"fmt"
+	"encoding/json"
+	"os"
+)
+func store(e Emp) {
+	fmt.Println("store function called with :", e)
+	//func Marshal(v any) ([]byte, error)
+	barr, err:=json.Marshal(e)
+	fmt.Println("json.Marshal returned :", string( barr), err)
+
+	os.WriteFile("emp1.json", barr, os.ModePerm)	
+}
+func read() Emp {
+	barr, err := os.ReadFile("emp1.json")
+	if err != nil {
+		fmt.Println("Error reading file:", err)
+		return Emp{}
+	}
+	emp := Emp{}
+	json.Unmarshal(barr, &emp)
+	fmt.Println("json.Unmarshal returned :", emp)
+	return emp
+}
+------------------
+Modify store code to write slice of emp 
 Lab3 - Lab3.go -> write log file 
 	->warn/fatal -> store this in test.log file 
 package main
