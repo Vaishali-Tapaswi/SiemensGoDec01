@@ -19,7 +19,23 @@ Store.go
 	read (read file and create slice 
 Lab3 - Lab3.go -> write log file 
 	->warn/fatal -> store this in test.log file 
-https://codeshare.io/5ZmXpX
+package main
+
+import (
+	"log"
+	"os"
+	"fmt"
+)
+func main() {
+f, err := os.OpenFile("testlogfile.log", os.O_RDWR | os.O_CREATE | os.O_APPEND, 0666)
+if err != nil { 
+   log.Fatalf("error opening file: %v", err)
+	}
+defer f.Close()
+log.SetOutput(f)
+log.Println("This is a test log entry")
+}
+
 Lab2 - external dependency (Demo3\Lab2Properties\read.go 
 package main
 import (
