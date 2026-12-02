@@ -1,5 +1,35 @@
 Lab6 - modify code to choose a place
 	-> sleep for random duration (Math.rand)
+package main
+import (
+	"fmt"
+    "time"
+	"math/rand"
+)
+const count = 10
+var ch =""
+func main(){
+	go helper("Pizza")
+	go helper("Pasta")
+	go helper("Burger")
+	//Option 1 - Sleep
+	//time.Sleep(5 * time.Second)
+	//Option 2 - input
+	i := 0
+	fmt.Println("Enter a number to continue")
+	fmt.Scanln(&i)
+}
+func helper(str string) {
+	for i := 0; i < count && ch ==""; i++ {
+		fmt.Println(str, " " , i)
+		time.Sleep(time.Duration(rand.Intn(100)) * time.Millisecond)
+	}
+	if ch=="" {
+		ch = str 
+		fmt.Println("Finished...... " , ch)
+	}
+}
+
 Lab5 - watch timeslice (Demo4\Lab1.go)
 package main
 import "fmt"
