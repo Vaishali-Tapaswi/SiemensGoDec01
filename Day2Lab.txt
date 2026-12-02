@@ -1,4 +1,47 @@
 Lab10 - 
+----------
+package main 
+
+import (
+	"fmt"
+	"time"
+	"math/rand"
+)
+type Bank struct  {
+	Balance int
+
+}
+
+func main() {
+	bank := Bank{}
+	for i:=0;i<5;i++{
+			go deposit(&bank)
+			go withdraw(&bank)
+	}
+	time.Sleep(15 * time.Second)
+}
+
+func deposit(b *Bank){
+	for i:=0;i<100;i++{
+		
+		bal := b.Balance
+		bal+=1
+		time.Sleep(time.Duration(rand.Intn(10)) * time.Millisecond)
+		b.Balance = bal
+	}
+	fmt.Println("In Deposit ", b.Balance)
+}
+func withdraw(b *Bank){
+	for i:=0;i<100;i++{
+		bal := b.Balance
+		bal-=1
+		time.Sleep(time.Duration(rand.Intn(10)) * time.Millisecond)
+		b.Balance = bal
+	}
+	fmt.Println("In Withdraw ", b.Balance)
+}
+
+----------
 //
 struct Bank {
 	Balance 0
