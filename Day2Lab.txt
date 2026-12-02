@@ -1,3 +1,37 @@
+Lab8 - waitgroup with go 
+package main
+
+import (
+	"fmt"
+	"sync"
+)
+
+var wg sync.WaitGroup
+
+const count = 1000
+
+func main() {
+	wg.Go(func (){
+		helper("-")
+		})
+	wg.Go(func (){
+		helper("x")
+		})
+	wg.Go(func (){
+		helper("o")
+		})
+	fmt.Println("Just before wait ")
+	wg.Wait()
+	fmt.Println("Done Main !!")
+}
+func helper(str string) {
+	for i := 0; i < count; i++ {
+		fmt.Print(str)
+	}
+	
+}
+
+
 Lab7 - waitgroup
 package main
 
