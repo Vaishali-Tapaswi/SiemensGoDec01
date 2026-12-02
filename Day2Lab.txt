@@ -1,3 +1,30 @@
+Lab2 - external dependency (Demo3\Lab2Properties\read.go 
+package main
+import (
+	"fmt"
+	"github.com/magiconair/properties"
+)
+
+func main() {
+	// init from a file
+	p := properties.MustLoadFile("myconfig.properties", properties.UTF8)
+	host := p.MustGetString("host")
+	port := p.GetInt("port", 8080)
+
+	fmt.Println("Host:", host)
+	fmt.Println("Port:", port)
+}
+cmd in Lab2Properties>
+	go run Read.go
+	-> watch error 
+	go mod init demo
+	-> observe go.mod file getting created 
+	go mod tidy
+	-> check all go files for external dependencies, download in GOPATH(if not available), create go.sum , modify go.mod 
+	go run .  
+	-> watch error and create properties file (with host, port)
+-> create exe and copy to different folder, run (create myconfig.properties)
+
 Lab1 - interface (Demo3\Lab1.go) 
 Additionally to check interface implementation 
 	mycon, ok := interface{}(p1).(myconvert)
