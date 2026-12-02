@@ -1,4 +1,14 @@
 Lab1 - interface (Demo3\Lab1.go) 
+Additionally to check interface implementation 
+	mycon, ok := interface{}(p1).(myconvert)
+	if ok {
+		fmt.Println("p1 is of type myconvert")
+		mycon.print()
+	} else {
+		fmt.Println("p1 is not of type myconvert")
+	}
+
+
 package main
 
 import "fmt"
