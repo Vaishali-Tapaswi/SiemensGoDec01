@@ -1,3 +1,24 @@
+Lab6 - modify code to choose a place
+	-> sleep for random duration (Math.rand)
+Lab5 - watch timeslice (Demo4\Lab1.go)
+package main
+import "fmt"
+import "time"
+const count = 1000
+func main(){
+	go helper("-")
+	go helper("*")
+	go helper("x")
+	//Option 1 - Sleep
+	time.Sleep(5 * time.Second)
+	//Option 2 - input
+
+}
+func helper(str string) {
+	for i := 0; i < count; i++ {
+		fmt.Print(str)
+	}
+}
 
 Lab4 - json -> create a folder Lab4Json 
 Emp.go 
