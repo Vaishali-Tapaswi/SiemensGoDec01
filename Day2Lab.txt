@@ -1,3 +1,26 @@
+Lab10 - 
+//
+struct Bank {
+	Balance 0
+}
+
+func deposit(){
+	for 100 times 
+		increament balance by 1
+		sleep
+}
+func withdraw(){
+	for 100 times 
+		decreament balance by 1
+		sleep
+}
+main {
+	5 times 
+		invoke deposit
+		invoke withdraw 
+	-> show balance
+}
+
 Lab9 - Deadlock/Main over 
 package main
 
