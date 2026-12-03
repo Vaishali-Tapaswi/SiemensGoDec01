@@ -1,22 +1,86 @@
 Lab2 - database communication (Demo5\Lab2-db)
-	create main.go 
+mydb.properties
+dbhost=35.231.146.152
+dbport=5432
+dbname=postgres
+dbuser=postgres
+dbpassword=MyPassword!23
+
+readprop.go 
+package main 
+import (
+	"github.com/magiconair/properties"
+	"fmt"
+	)
+
+func connectionstring() string{
+	p := properties.MustLoadFile("mydb.properties", properties.UTF8)
+str :=fmt.Sprintf(
+        "host=%s port=%d dbname=%s user=%s password=%s connect_timeout=10 sslmode=prefer",
+        p.GetString("dbhost", "localhost"),
+        p.GetInt("dbport", 5432),
+        p.GetString("dbname", ""),
+        p.GetString("dbuser", ""),
+        p.GetString("dbpassword", ""),
+    )
+	return str
+}
+main.go
 package main 
 
 import (
 	"fmt"
 	"database/sql"
 	_ "github.com/lib/pq" 
+	
 )
 func main(){
-	
- db, err := sql.Open("postgres", "host=localhost dbname=pqgo")
- fmt.Println("db", db, "err", err)
- result, err:=db.Exec("insert into emptable values(1,'aaa','1111.0')")
-  fmt.Println("result", result, "err ", err)
+ db, err := sql.Open("postgres", connectionstring())
+ if err != nil{
+	fmt.Println("DbConfig Error ", err)
+	return
+ }
+ err  = db.Ping()
+ if err != nil{
+	fmt.Println("Connection Error ", err)
+	return
+ }
+ defer db.Close()
+ 
+ e1 := Emp{1, "aa",111.11}
+ empdao := EmpDao{}
+ empdao.Insert(db, e1)
 
 }
- cmd>create module, invoke tidy
-create mydb.properties
+empdao.go 
+package main 
+
+import (
+	"fmt"
+	"database/sql"
+	_ "github.com/lib/pq" 
+	
+)
+func main(){
+ db, err := sql.Open("postgres", connectionstring())
+ if err != nil{
+	fmt.Println("DbConfig Error ", err)
+	return
+ }
+ err  = db.Ping()
+ if err != nil{
+	fmt.Println("Connection Error ", err)
+	return
+ }
+ defer db.Close()
+ 
+ e1 := Emp{1, "aa",111.11}
+ empdao := EmpDao{}
+ empdao.Insert(db, e1)
+
+}
+
+cmd>create module, invoke tidy
 
 Modify code to load properties with magiconair 
 dbhost=136.10
