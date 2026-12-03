@@ -16,7 +16,11 @@ func main(){
 create mydb.properties
 
 Modify code to load properties with magiconair 
-
+dbhost=136.10
+dbport=5432
+dbname=postgres
+dbuser=postgres
+dbpassword=
 
 
 Lab1 - http get (Demo5\Lab1.go)
