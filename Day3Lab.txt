@@ -1,0 +1,43 @@
+Lab1 - http get (Demo5\Lab1.go)
+package main 
+
+import (
+	"fmt"
+	"net/http"
+	"io"
+	"encoding/json"
+)
+type MyStruct struct {
+	Colors []struct {
+		Name string `json:"name"`
+		Hex  string `json:"hex"`
+		Rgb  struct {
+			R int `json:"r"`
+			G int `json:"g"`
+			B int `json:"b"`
+		} `json:"rgb"`
+		Category string `json:"category"`
+	} `json:"colors"`
+}
+
+func main(){
+	
+	resp, err := http.Get("https://jsonlint.com/datasets/colors.json")
+
+	fmt.Println("Resp ", resp, "err ", err)
+	fmt.Println("Status " , resp.Status, resp.StatusCode)
+
+	// Process body part of resp object 
+
+	//func ReadAll(r Reader) ([]byte, error)
+	barr, err := 	io.ReadAll(resp.Body)
+	
+// if no error, 	defer close
+	//fmt.Println(string(barr))
+	//func Unmarshal(data []byte, v any) error
+	myc := MyStruct{}
+	err1 := json.Unmarshal(barr, &myc)
+	fmt.Println("Err of unmarshal ", err1)
+	fmt.Println(myc.Colors[9])
+	fmt.Println(myc.Colors[9].Name, myc.Colors[9].Rgb.R, myc.Colors[9].Rgb.G, myc.Colors[9].Rgb.B)
+}
