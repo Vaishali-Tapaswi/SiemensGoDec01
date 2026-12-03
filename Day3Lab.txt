@@ -1,3 +1,18 @@
+Lab9 - coverage  and Benchmarking 
+	go test . -cover  -> 	show %age 
+	go test . -coverprofile  test.out =?	will create test.out file 
+	go tool cover -html=test.out -o test.html -> will convert out to html 
+
+add following method Lab1_test.go 
+func BenchmarkSum(b *testing.B) {
+    for b.Loop() {
+        sum(10,20)
+    }
+}
+cmd>go test . -bench=. -v
+cmd>go test . -bench=. -v  -test.count=100
+
+
 Lab8  - demo8 -testing 
 	create Lab1.go 
 package main	
