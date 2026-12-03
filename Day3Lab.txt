@@ -46,10 +46,20 @@ func main(){
 	return
  }
  defer db.Close()
- 
- e1 := Emp{1, "aa",111.11}
  empdao := EmpDao{}
- empdao.Insert(db, e1)
+ for i := 1; i <= 5; i++ {
+		e := Emp{Empno: i, Ename: fmt.Sprintf("Emp-%d", i), Salary: 30000 + float64(i*1000)}
+		empdao.Insert(db, e)
+	}
+ emp := Emp{2, "Second",222.22}
+ err = empdao.Update(db, emp)
+ fmt.Println("Error UPdate =", err)
+ 
+norows = empdao.Delete(db, 4)
+fmt.Println("Rows delete ", norows)
+for _, v := range empdao.Read() {
+		fmt.Println(v)
+	}
 
 }
 empdao.go 
