@@ -1,3 +1,60 @@
+Lab8  - demo8 -testing 
+	create Lab1.go 
+package main	
+import "fmt"
+
+func calc1(a, b int)(mult, div int){
+  mult, div =a*b,a/b
+  return
+}
+
+func sum(a int, b int) int {	
+	fmt.Println("sum function called with arguments:", a, b)
+	return a + b
+}
+func main(){
+	fmt.Println("Sum of 10 and 20 is:", sum(10, 20))
+	
+	mult, div := calc1(100,20)
+	fmt.Println("Multiplication and Division of 10 and 20 is:",mult, div)
+}
+	create Lab1_test.go 
+package main
+
+import "testing"
+
+func TestSum(t *testing.T) {
+    got := sum(10,20)
+    if got != 30 {
+        t.Errorf("sum(10,20) = %d; want 30", got)
+    }
+}
+
+func TestCalc1(t *testing.T) {
+    m, d := calc1(100,20)
+    if m != 2000  {
+        t.Errorf("first return of calc1(100,20) = %d; want 2000", m)
+    }
+	if d != 5  {
+        t.Errorf("first return of calc1(100,20) = %d; want 5", m)
+    }
+}	
+func TestCalc11(t *testing.T) {
+    defer func(){
+		r := recover()
+		if r == nil {
+			t.Errorf("calc1 of(100,0) should generate error")
+		}
+	}()
+	calc1(100,0)
+}	
+cmd>go mod init test 
+cmd>go test . 
+cmd>go test .  -v 
+
+
+
+
 Lab7 - demo7 example with different packages in same module 
 	create folder calc (Add.go, Sub.go) - package calc
 	create module (go mod init demo7example)
