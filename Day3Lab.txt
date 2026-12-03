@@ -1,3 +1,51 @@
+Lab4 - (Modules (https://go.dev/doc/tutorial/create-module)
+create a folder structure -> demo6, demo6\mycalclib and demo6\client 
+in demo6\mycalclib 
+	create  add.go
+-----------
+package calc
+
+import "fmt"
+
+func Add(a, b int) int {
+	fmt.Println("Add invoked with " ,a, b )
+	return a+b
+}
+---------------
+	create sub.go 
+package calc
+
+import "fmt"
+
+func sub(a, b int) int {
+	fmt.Println("Sub invoked with " ,a, b )
+	return a-b
+}
+----------------
+	c:\demo6\mycalclib>go mod init mycalclib
+------------------------------------------------------------
+in demo6\client 
+create main.go 
+--------
+package main 
+
+import (
+	"fmt"
+	"mycalclib" 
+)
+func main(){
+	sum:= calc.Add(30,50)
+	fmt.Println("Add returned " , sum)
+}
+--------
+c:\demo6\client>go mod init client 
+c:\demo6\client>go mod tidy 
+	-> watch error 
+c:\demo6\client>go mod edit -replace mycalclib=..\mycalclib
+-> no check/error 
+c:\demo6\client>go mod tidy (will find lib or will give error)
+-> try calling sub method, watch error and modify to Sub and test 
+
 Lab 3 - http 
 package main
 
