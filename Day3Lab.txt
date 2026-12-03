@@ -235,11 +235,11 @@ func (dao EmpDao) Update(db *sql.DB, e Emp) error {
 -------
 Lab2 - database communication (Demo5\Lab2-db)
 mydb.properties
-dbhost=35.231.146.152
+dbhost=35.231.14
 dbport=5432
 dbname=postgres
 dbuser=postgres
-dbpassword=MyPassword!23
+dbpassword=!23
 
 readprop.go 
 package main 
