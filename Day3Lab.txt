@@ -23,21 +23,17 @@ type MyStruct struct {
 func main(){
 	
 	resp, err := http.Get("https://jsonlint.com/datasets/colors.json")
-
+	if err != nil {
+		fmt.Println("Error reading colours ")
+		return
+	}
+	defer resp.Body.Close()
 	fmt.Println("Resp ", resp, "err ", err)
 	fmt.Println("Status " , resp.Status, resp.StatusCode)
-
-	// Process body part of resp object 
-
-	//func ReadAll(r Reader) ([]byte, error)
 	barr, err := 	io.ReadAll(resp.Body)
-	
-// if no error, 	defer close
-	//fmt.Println(string(barr))
-	//func Unmarshal(data []byte, v any) error
 	myc := MyStruct{}
 	err1 := json.Unmarshal(barr, &myc)
-	fmt.Println("Err of unmarshal ", err1)
+	fmt.Println("Err Unmarshal ", err1)
 	fmt.Println(myc.Colors[9])
 	fmt.Println(myc.Colors[9].Name, myc.Colors[9].Rgb.R, myc.Colors[9].Rgb.G, myc.Colors[9].Rgb.B)
 }
