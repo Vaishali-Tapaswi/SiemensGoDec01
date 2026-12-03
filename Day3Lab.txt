@@ -1,3 +1,20 @@
+Lab7 - demo7 example with different packages in same module 
+	create folder calc (Add.go, Sub.go) - package calc
+	create module (go mod init demo7example)
+	modify main.go to import 
+package main 
+
+import (
+	"fmt"
+	"demo7example/calc" 
+)
+func main(){
+	sum:= calc.Add(30,50)
+	fmt.Println("Add returned " , sum)
+}
+
+
+create main.go -> 
 Lab4 - (Modules (https://go.dev/doc/tutorial/create-module)
 create a folder structure -> demo6, demo6\mycalclib and demo6\client 
 in demo6\mycalclib 
