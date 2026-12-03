@@ -11,6 +11,9 @@ func main(){
 	
  db, err := sql.Open("postgres", "host=localhost dbname=pqgo")
  fmt.Println("db", db, "err", err)
+ result, err:=db.Exec("insert into emptable values(1,'aaa','1111.0')")
+  fmt.Println("result", result, "err ", err)
+
 }
  cmd>create module, invoke tidy
 create mydb.properties
