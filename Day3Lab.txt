@@ -1,3 +1,41 @@
+------
+package main 
+
+import (
+	"database/sql"
+	"fmt"
+)
+type Emp struct {
+	Empno   int    `json:"empno"`
+	Ename string `json:"empname"`
+	Salary  float64    `json:"sal"`
+}
+
+type EmpDao struct{
+
+}
+
+func (dao EmpDao) Insert(db *sql.DB, e Emp) error {
+	result, err:=db.Exec("insert into emptable values($1, $2, $3)", e.Empno, e.Ename, e.Salary)
+	fmt.Println("Insert result", result, "err ", err)
+	return err
+}
+func (dao EmpDao) Delete(db *sql.DB, empno int) int {
+	result, err:=db.Exec("delete emptable where empno = $1)", e.Empno)
+	if err != nil {
+		return 0
+	}
+	fmt.Println("Delete result", result, "err ", err)
+	rowsaff,err := result.RowsAffected()
+	return rowsaff
+}
+
+func (dao EmpDao) Update(db *sql.DB, e Emp) error {
+	result, err:=db.Exec("update  emptable set ename=$1, salary=$2 where empno=$3", e.Ename, e.Salary, e.Empno)
+	fmt.Println("Update result", result, "err ", err)
+	return err
+}
+-------
 Lab2 - database communication (Demo5\Lab2-db)
 mydb.properties
 dbhost=35.231.146.152
