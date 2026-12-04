@@ -54,7 +54,7 @@ func main() {
 terminalwindowintmp>docker build . -t mygo 
 terminalwindowintmp>docker images 
 	confirm mygo image is created 
-terminalwindowintmp>docker run -d -P 8080:8080 mygo 
+terminalwindowintmp>docker run -d -p 8080:8080 mygo  OR docker run -d -P mygo 
 other terminal or same>curl localhost:8080
 other terminal or same>curl localhost:8080/emp 
 other terminal or same>curl -X POST localhost:8080/emp 
