@@ -1,3 +1,67 @@
+Lab2 - docker 
+	search for docker playground, connect to https://labs.iximiuz.com/
+	terminalwindow>mkdir tmp 
+	terminalwindow>cd tmp 
+	>echo "" > dockerfile 
+	>echo "" > hello.go 
+edit using editor 
+dockerfile
+----------------------------
+FROM golang
+WORKDIR /usr/src/app
+COPY hello.go /usr/src/app
+EXPOSE 8080
+RUN go build hello.go
+CMD ["go", "run","/usr/src/app/hello.go"]
+----------------------------
+hello.go 
+----------------------------
+
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"io"
+)
+
+func main() {
+	h1 := func(w http.ResponseWriter, r *http.Request) {
+		io.WriteString(w, "Hello from index page #1!\n")
+	}
+	h2 := func(w http.ResponseWriter, r *http.Request) {
+		io.WriteString(w, "Emp Function  #2!\n")
+		switch r.Method{
+		case http.MethodGet:
+			io.WriteString(w, "GET  Function  #2!\n")
+		case http.MethodPost:
+			io.WriteString(w, "Post  Function  #2!\n")
+		case http.MethodPut:
+			io.WriteString(w, "PUT  Function  #2!\n")
+		case http.MethodDelete:
+			io.WriteString(w, "delete  Function  #2!\n")
+		default:
+			io.WriteString(w, "Methodnot allowed  Function  #2!\n")		
+		}
+	}
+	http.HandleFunc("/", h1)
+	http.HandleFunc("/emp", h2)
+	fmt.Println("Starting server on 8080")
+	http.ListenAndServe(":8080", nil)
+
+}
+-----------------
+terminalwindowintmp>go build . -t mygo 
+terminalwindowintmp>docker images 
+	confirm mygo image is created 
+terminalwindowintmp>docker run -d -P 8080:8080 mygo 
+other terminal or same>curl localhost:8080
+other terminal or same>curl localhost:8080/emp 
+other terminal or same>curl -X POST localhost:8080/emp 
+
+
+
+
 Lab1 - Simple Rest API -> Exposed on Port 8080 /emps 
         Get -> return slice of Emp, if no employees empty [] 
         Post -> accept Emp json -> parsing error -> 400(Bad Request), (-> Duplication/Not inserted -> 409 Conflict)
