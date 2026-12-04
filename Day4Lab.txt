@@ -51,7 +51,7 @@ func main() {
 
 }
 -----------------
-terminalwindowintmp>go build . -t mygo 
+terminalwindowintmp>docker build . -t mygo 
 terminalwindowintmp>docker images 
 	confirm mygo image is created 
 terminalwindowintmp>docker run -d -P 8080:8080 mygo 
