@@ -1,8 +1,8 @@
 package types
 
-import(
-	"fmt"
+import (
 	"encoding/json"
+	"fmt"
 )
 
 type Emp struct {
@@ -10,6 +10,7 @@ type Emp struct {
 	Ename  string  `json:"empname"`
 	Salary float64 `json:"sal"`
 }
+
 func (emp Emp) Tojson() string {
 	b, err := json.Marshal(emp)
 	if err != nil {
@@ -18,15 +19,13 @@ func (emp Emp) Tojson() string {
 	return string(b)
 }
 
-func FromEmpjson(str string) (Emp,  error) {
+func FromEmpjson(str string) (Emp, error) {
 	var emp Emp
-	err:= json.Unmarshal([]byte(str), &emp)
+	err := json.Unmarshal([]byte(str), &emp)
 	return emp, err
 }
-func FromEmpSlicejson(str string) ([]Emp,  error) {
+func FromEmpSlicejson(str string) ([]Emp, error) {
 	var emps []Emp
-	err:= json.Unmarshal([]byte(str), &emps)
+	err := json.Unmarshal([]byte(str), &emps)
 	return emps, err
 }
-
-
