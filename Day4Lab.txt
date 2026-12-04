@@ -1,0 +1,9 @@
+Lab1 - Simple Rest API -> Exposed on Port 8080 /emps 
+        Get -> return slice of Emp, if no employees empty [] 
+        Post -> accept Emp json -> parsing error -> 400(Bad Request), (-> Duplication/Not inserted -> 409 Conflict)
+        Delete -> emps/empno -> delete (successful - 204), 404 - Not Found 
+        Put -> Update -> accept Emp json ->  parsing error -> 400(Bad Request), 404 (empno is not found), Modified employee on success 
+-----------------
+
+
+    
