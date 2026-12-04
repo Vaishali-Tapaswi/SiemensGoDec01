@@ -5,8 +5,31 @@ Lab1 - Simple Rest API -> Exposed on Port 8080 /emps
         Put -> Update -> accept Emp json ->  parsing error -> 400(Bad Request), 404 (empno is not found), Modified employee on success 
 -----------------
 https://codeshare.io/21eJNn
----------
-func (emp Emp) tojson() string {
+
+case http.MethodPost:
+			postprocess(w, r)
+
+
+func postprocess(w http.ResponseWriter, r *http.Request){
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			fmt.Println("Error reading request body", err)
+			return
+		}
+		io.WriteString(w, "<p>POST method</p>")
+		fmt.Println(string(body))
+		emp, err := types.FromEmpjson(string(body))
+		if err != nil {
+			fmt.Println("Error parsing JSON", err)
+			return
+		}
+		io.WriteString(w, "<p>Employee data processed</p>")
+		io.WriteString(w, "<p>Employee ID: "+fmt.Sprint(emp.Empno)+"</p>")
+		io.WriteString(w, "<p>Name: "+emp.Ename+"</p>")
+		io.WriteString(w, "<p>Salary: "+fmt.Sprint(emp.Salary)+"</p>")
+}
+
+func (emp Emp) Tojson() string {
 	b, err := json.Marshal(emp)
 	if err != nil {
 		fmt.Println("error in converting to json:", err)
@@ -14,18 +37,19 @@ func (emp Emp) tojson() string {
 	return string(b)
 }
 
-func fromjson(str string) ([]Emp, err) {
+func FromEmpjson(str string) (Emp,  error) {
+	var emp Emp
+	err:= json.Unmarshal([]byte(str), &emp)
+	return emp, err
+}
+func FromEmpSlicejson(str string) ([]Emp,  error) {
 	var emps []Emp
 	err:= json.Unmarshal([]byte(str), &emps)
 	return emps, err
 }
-=================
-case http.MethodPost:
-			// read requestBody, io.readall, 
-			//pass barr to fromjson
-			// show emp , return error 
-			// resp -> WriteHeader(statusCode i
-			io.WriteString(w, "Post  Function  #2!\n")
+
+
+
 
 
 
